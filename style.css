@@ -7,7 +7,6 @@
     --transition: 0.3s ease;
 }
 
-
 * {
     margin: 0;
     padding: 0;
@@ -67,6 +66,53 @@ body {
 
 .top-nav a:hover {
     color: var(--primary-blue);
+}
+
+/* --- Hamburger Navbar --- */
+.menu-toggle {
+    display: none;
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background-color: black;
+    margin: 4px 0;
+    transition: var(--transition);
+}
+
+/* --- Logic Hamburger --- */
+@media screen and (max-width: 768px) {
+    .hamburger {
+        display: flex;
+    }
+
+    .top-nav ul {
+        display: none; /* Sembunyikan menu default mobile */
+        flex-direction: column;
+        position: absolute;
+        top: 100%; /* Pas di bawah navbar */
+        left: 75%;
+        width: 100%;
+        background: rgba(255,255,255,0.9);
+        backdrop-filter: blur(10px);
+        padding: 2rem;
+        box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+    }
+
+    .menu-toggle:checked ~ ul {
+        display: flex;
+    }
+
+    .top-nav li {
+        padding: 15px 0;
+    }
 }
 
 /* --- Hero Section --- */
