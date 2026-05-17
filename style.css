@@ -82,7 +82,7 @@ body {
 .hamburger span {
     width: 25px;
     height: 3px;
-    background-color: black;
+    background-color: var(--dark-bg);
     margin: 4px 0;
     transition: var(--transition);
 }
